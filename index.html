@@ -32,6 +32,7 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* 모바일 터치 하이라이트 제거 */
     * {
       -webkit-tap-highlight-color: transparent;
     }
@@ -101,7 +102,7 @@
         </div>
         <div class="mt-2.5 sm:mt-3">
           <div class="flex items-center gap-1.5">
-            <input id="currentCashInput" type="number" inputmode="numeric" step="10000" class="w-full text-xl sm:text-2xl font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 sm:py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="currentCashInput" type="number" inputmode="numeric" step="10000" class="w-full text-xl sm:text-2xl font-bold tabular-nums text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 sm:py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             <span class="text-sm font-medium text-slate-500 shrink-0">원</span>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-500 mt-1.5 sm:mt-2">기준 시점 보유 결혼 자금</p>
@@ -115,7 +116,7 @@
           <span id="mealBadge" class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-medium">식대 포함</span>
         </div>
         <div class="mt-2.5 sm:mt-3">
-          <p id="kpiRemainingExpense" class="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight break-all">0원</p>
+          <p id="kpiRemainingExpense" class="text-lg sm:text-2xl font-bold tabular-nums text-slate-900 tracking-tight break-all">0원</p>
           <p id="kpiTotalBudgetSub" class="text-[11px] sm:text-xs text-slate-500 mt-1.5 sm:mt-2 leading-snug">총 예산 0원 중 0원 기결제</p>
         </div>
       </div>
@@ -127,7 +128,7 @@
           <span id="finalStatusPill" class="text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-medium">계산중</span>
         </div>
         <div class="mt-2.5 sm:mt-3">
-          <p id="kpiFinalBalance" class="text-lg sm:text-2xl font-bold tracking-tight break-all">0원</p>
+          <p id="kpiFinalBalance" class="text-lg sm:text-2xl font-bold tabular-nums tracking-tight break-all">0원</p>
           <p id="kpiFinalSub" class="text-[11px] sm:text-xs text-slate-500 mt-1.5 sm:mt-2 leading-snug">적립금 + 추가자금 반영</p>
         </div>
       </div>
@@ -136,7 +137,7 @@
       <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">예산 결제 진행률</span>
-          <span id="kpiProgressPercent" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">0%</span>
+          <span id="kpiProgressPercent" class="text-xs font-bold tabular-nums text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">0%</span>
         </div>
         <div class="mt-2.5 sm:mt-3">
           <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
@@ -165,7 +166,7 @@
           <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-50 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-200">
             <label for="defaultSavingInput" class="text-xs font-semibold text-slate-600 whitespace-nowrap">월 기본 적립액</label>
             <div class="flex items-center gap-1">
-              <input id="defaultSavingInput" type="number" inputmode="numeric" step="50000" class="w-28 text-base sm:text-sm font-semibold text-right bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="defaultSavingInput" type="number" inputmode="numeric" step="50000" class="w-28 text-base sm:text-sm font-semibold tabular-nums text-right bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <span class="text-xs text-slate-500">원</span>
             </div>
           </div>
@@ -173,7 +174,7 @@
           <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-50 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-200">
             <label for="extraFundInput" class="text-xs font-semibold text-slate-600 whitespace-nowrap">추가 자금 / 축의금(+)</label>
             <div class="flex items-center gap-1">
-              <input id="extraFundInput" type="number" inputmode="numeric" step="100000" value="0" class="w-28 text-base sm:text-sm font-semibold text-right bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="extraFundInput" type="number" inputmode="numeric" step="100000" value="0" class="w-28 text-base sm:text-sm font-semibold tabular-nums text-right bg-white border border-slate-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               <span class="text-xs text-slate-500">원</span>
             </div>
           </div>
@@ -250,16 +251,16 @@
       <div class="md:hidden bg-slate-50 border-t-2 border-slate-200 p-4 space-y-2">
         <div class="flex items-center justify-between text-xs font-bold text-slate-700">
           <span>표시 항목 합계 (<span id="mobileFooterItemCount">0</span>건)</span>
-          <span id="mobileFooterTotal" class="text-slate-900">0원</span>
+          <span id="mobileFooterTotal" class="text-slate-900 tabular-nums">0원</span>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
           <div class="bg-white rounded-xl p-2.5 border border-slate-200 flex items-center justify-between">
             <span class="text-slate-500">기결제</span>
-            <span id="mobileFooterPaid" class="font-bold text-emerald-700">0원</span>
+            <span id="mobileFooterPaid" class="font-bold tabular-nums text-emerald-700">0원</span>
           </div>
           <div class="bg-white rounded-xl p-2.5 border border-slate-200 flex items-center justify-between">
             <span class="text-slate-500">잔금</span>
-            <span id="mobileFooterRemaining" class="font-bold text-rose-600">0원</span>
+            <span id="mobileFooterRemaining" class="font-bold tabular-nums text-rose-600">0원</span>
           </div>
         </div>
       </div>
@@ -283,9 +284,9 @@
           <tfoot class="bg-slate-50/80 font-bold border-t-2 border-slate-200 text-slate-900">
             <tr>
               <td colspan="3" class="py-3.5 px-4">표시 항목 합계 (<span id="footerItemCount">0</span>건)</td>
-              <td id="footerTotal" class="py-3.5 px-4 text-right">0원</td>
-              <td id="footerPaid" class="py-3.5 px-4 text-right text-emerald-700">0원</td>
-              <td id="footerRemaining" class="py-3.5 px-4 text-right text-rose-600">0원</td>
+              <td id="footerTotal" class="py-3.5 px-4 text-right tabular-nums">0원</td>
+              <td id="footerPaid" class="py-3.5 px-4 text-right tabular-nums text-emerald-700">0원</td>
+              <td id="footerRemaining" class="py-3.5 px-4 text-right tabular-nums text-rose-600">0원</td>
               <td colspan="2" class="py-3.5 px-4"></td>
             </tr>
           </tfoot>
@@ -415,20 +416,23 @@
             <button id="pushGasBtn" type="button" class="px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">현재 데이터 시트에 저장</button>
             <button id="disconnectGasBtn" type="button" class="px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 transition">연결 해제</button>
           </div>
+          <!-- 연결 및 저장 상태 진단 박스 -->
+          <div id="gasDiagBox" class="hidden rounded-xl p-3 text-xs leading-relaxed border"></div>
           <p class="text-xs text-slate-500 leading-relaxed">💡 HTML 코드 상단의 <code class="bg-slate-200 px-1 py-0.5 rounded">DEFAULT_GAS_URL</code> 변수에 URL을 붙여넣으면 매번 입력하지 않아도 자동 연결됩니다.</p>
         </div>
 
         <!-- 배포 가이드 & Code.gs -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Google Sheets Apps Script (Code.gs)</h4>
+            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Google Sheets Apps Script (Code.gs v2.0)</h4>
             <button id="copyGasCodeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition">코드 복사</button>
           </div>
           <ol class="text-xs text-slate-600 list-decimal list-inside space-y-1 bg-amber-50/70 border border-amber-200 rounded-xl p-3">
             <li>새 Google 스프레드시트를 열고 <strong>확장 프로그램 &gt; Apps Script</strong>를 클릭합니다.</li>
             <li>아래 코드를 복사해 <code class="bg-white px-1 rounded">Code.gs</code>에 붙여넣고 저장합니다.</li>
-            <li>우측 상단 <strong>배포 &gt; 새 배포 &gt; 웹 앱</strong> 선택 후, 액세스 권한을 <strong>모든 사용자</strong>로 설정해 배포합니다.</li>
-            <li>생성된 웹 앱 URL을 위 입력칸 또는 HTML 코드의 <code class="bg-white px-1 rounded">DEFAULT_GAS_URL</code>에 붙여넣습니다.</li>
+            <li>상단 함수 선택에서 <strong>testSetup</strong>을 1회 실행해 권한을 승인합니다.</li>
+            <li><strong>배포 &gt; 새 배포(또는 배포 관리 &gt; 수정 &gt; 새 버전) &gt; 웹 앱</strong> 선택 후, 실행 사용자: <strong>나</strong>, 액세스 권한: <strong>모든 사용자</strong>로 배포합니다.</li>
+            <li>생성된 <code class="bg-white px-1 rounded">/exec</code> URL을 위 입력칸 또는 HTML 코드의 <code class="bg-white px-1 rounded">DEFAULT_GAS_URL</code>에 붙여넣습니다.</li>
           </ol>
           <pre id="gasCodePreview" class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs overflow-x-auto leading-relaxed"></pre>
         </div>
@@ -441,7 +445,7 @@
   <!-- ========================================================= -->
   <script>
     // ---------------------------------------------------------
-    // 0. GAS 웹 앱 URL 설정 (여기에 배포 URL을 직접 붙여넣으세요)
+    // 0. GAS 웹 앱 URL 설정 (배포된 /exec 주소 고정)
     // ---------------------------------------------------------
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyjV3eIidMcDdYc7aVK68xSpOBvjw2gEY7p-i4SYtfl10RAq1m5WXrh2t-9G3lfRdiq/exec';
     const GAS_URL_STORAGE_KEY = 'wedding_budget_gas_url';
@@ -478,7 +482,7 @@
     }
 
     // ---------------------------------------------------------
-    // 1. 초기 상태 데이터 (사용자 제공 최신 16개 항목 반영)
+    // 1. 초기 상태 데이터 (최신 16개 항목)
     //    총 지출 예산: 35,100,600원 / 기결제: 1,500,000원 / 잔금: 33,600,600원
     // ---------------------------------------------------------
     const INITIAL_ITEMS = [
@@ -500,7 +504,7 @@
       { id: 'item-16', category: '신행', account: '신혼여행', name: '현지 체류비 (12박 14일)', total: 3500000, paid: 0, note: '출국 전 환전/준비', year: 27, month: 4 }
     ];
 
-    // 자금 흐름 시뮬레이션 대상 월(2026년 12월 ~ 2027년 4월 본식)
+    // 자금 흐름 시뮬레이션 대상 월 (2026년 12월 ~ 2027년 4월 본식)
     const TIMELINE_MONTHS = [
       { key: '26-12', label: '26.12', year: 26, month: 12 },
       { key: '27-01', label: '27.01', year: 27, month: 1 },
@@ -541,32 +545,49 @@
     };
 
     let cashflowChart = null;
+    let appInitialized = false;
 
     // ---------------------------------------------------------
-    // 2. Google Apps Script (Code.gs) 백엔드 템플릿
+    // 2. Google Apps Script (Code.gs v2.0) 백엔드 템플릿
     // ---------------------------------------------------------
     const GAS_CODE_TEMPLATE = [
       '/**',
-      ' * 웨딩 예산 & 자금 흐름 대시보드 - Google Apps Script 백엔드',
-      ' * 배포 방법: 배포 > 새 배포 > 웹 앱 > 액세스 권한: 모든 사용자',
+      ' * 웨딩 예산 & 자금 흐름 대시보드 - Google Apps Script 백엔드 (v2.0)',
+      ' * 배포 방법: 배포 > 새 배포(또는 배포 관리 > 수정 > 새 버전) > 웹 앱',
+      ' * 실행 사용자: 나 / 액세스 권한: 모든 사용자',
       ' */',
+      'const SPREADSHEET_ID = ""; // 시트 외부(script.google.com)에서 만든 경우에만 스프레드시트 ID 입력',
       'const SHEET_ITEMS = "BudgetItems";',
       'const SHEET_SETTINGS = "Settings";',
       'const ITEM_HEADERS = ["id", "category", "account", "name", "total", "paid", "note", "year", "month"];',
       '',
+      'function getSpreadsheet_() {',
+      '  const ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();',
+      '  if (!ss) {',
+      '    throw new Error("연결된 스프레드시트를 찾을 수 없습니다. 시트 내부(확장 프로그램 > Apps Script)에서 실행하거나 SPREADSHEET_ID를 입력해 주세요.");',
+      '  }',
+      '  return ss;',
+      '}',
+      '',
       'function ensureSheets_() {',
-      '  const ss = SpreadsheetApp.getActiveSpreadsheet();',
+      '  const ss = getSpreadsheet_();',
       '  let itemsSheet = ss.getSheetByName(SHEET_ITEMS);',
       '  if (!itemsSheet) {',
       '    itemsSheet = ss.insertSheet(SHEET_ITEMS);',
-      '    itemsSheet.appendRow(ITEM_HEADERS);',
+      '    itemsSheet.getRange(1, 1, 1, ITEM_HEADERS.length).setValues([ITEM_HEADERS]);',
       '  }',
       '  let settingsSheet = ss.getSheetByName(SHEET_SETTINGS);',
       '  if (!settingsSheet) {',
       '    settingsSheet = ss.insertSheet(SHEET_SETTINGS);',
-      '    settingsSheet.appendRow(["key", "value"]);',
+      '    settingsSheet.getRange(1, 1, 1, 2).setValues([["key", "value"]]);',
       '  }',
       '  return { itemsSheet: itemsSheet, settingsSheet: settingsSheet };',
+      '}',
+      '',
+      '/** Apps Script 에디터에서 1회 실행해 권한 승인 및 시트 생성을 확인하는 테스트 함수 */',
+      'function testSetup() {',
+      '  const sheets = ensureSheets_();',
+      '  Logger.log("시트 준비 완료: " + sheets.itemsSheet.getName() + ", " + sheets.settingsSheet.getName());',
       '}',
       '',
       'function jsonResponse_(payload) {',
@@ -615,37 +636,39 @@
       'function doPost(e) {',
       '  const lock = LockService.getScriptLock();',
       '  try {',
-      '    lock.waitLock(10000);',
-      '    const body = JSON.parse(e.postData.contents || "{}");',
+      '    lock.waitLock(15000);',
+      '    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : ((e && e.parameter && e.parameter.payload) || "{}");',
+      '    const body = JSON.parse(raw);',
       '    const sheets = ensureSheets_();',
       '',
       '    if (Array.isArray(body.items)) {',
       '      sheets.itemsSheet.clearContents();',
-      '      sheets.itemsSheet.appendRow(ITEM_HEADERS);',
-      '      if (body.items.length > 0) {',
-      '        const rows = body.items.map(function (it) {',
-      '          return [',
-      '            String(it.id || ""),',
-      '            String(it.category || "기타"),',
-      '            String(it.account || ""),',
-      '            String(it.name || ""),',
-      '            Number(it.total) || 0,',
-      '            Number(it.paid) || 0,',
-      '            String(it.note || ""),',
-      '            Number(it.year) || 27,',
-      '            Number(it.month) || 4',
-      '          ];',
-      '        });',
-      '        sheets.itemsSheet.getRange(2, 1, rows.length, ITEM_HEADERS.length).setValues(rows);',
-      '      }',
+      '      const rows = [ITEM_HEADERS];',
+      '      body.items.forEach(function (it) {',
+      '        rows.push([',
+      '          String(it.id || ""),',
+      '          String(it.category || "기타"),',
+      '          String(it.account || ""),',
+      '          String(it.name || ""),',
+      '          Number(it.total) || 0,',
+      '          Number(it.paid) || 0,',
+      '          String(it.note || ""),',
+      '          Number(it.year) || 27,',
+      '          Number(it.month) || 4',
+      '        ]);',
+      '      });',
+      '      sheets.itemsSheet.getRange(1, 1, rows.length, ITEM_HEADERS.length).setValues(rows);',
       '    }',
       '',
       '    if (body.settings && typeof body.settings === "object") {',
       '      sheets.settingsSheet.clearContents();',
-      '      sheets.settingsSheet.appendRow(["key", "value"]);',
-      '      sheets.settingsSheet.appendRow(["settings_json", JSON.stringify(body.settings)]);',
+      '      sheets.settingsSheet.getRange(1, 1, 2, 2).setValues([',
+      '        ["key", "value"],',
+      '        ["settings_json", JSON.stringify(body.settings)]',
+      '      ]);',
       '    }',
       '',
+      '    SpreadsheetApp.flush();',
       '    return jsonResponse_({ ok: true, updatedAt: new Date().toISOString() });',
       '  } catch (err) {',
       '    return jsonResponse_({ ok: false, error: err.message });',
@@ -953,7 +976,7 @@
 
       if (finalEl) {
         finalEl.textContent = formatKRW(calc.finalBalance);
-        finalEl.className = 'text-lg sm:text-2xl font-bold tracking-tight break-all ' + (calc.finalBalance >= 0 ? 'text-emerald-600' : 'text-rose-600');
+        finalEl.className = 'text-lg sm:text-2xl font-bold tabular-nums tracking-tight break-all ' + (calc.finalBalance >= 0 ? 'text-emerald-600' : 'text-rose-600');
       }
       if (finalPillEl) {
         if (calc.finalBalance >= 0) {
@@ -988,12 +1011,12 @@
             '<td class="py-2.5 pr-2 font-semibold text-slate-800 whitespace-nowrap">' + escapeHtml(row.label) + '</td>' +
             '<td class="py-2 px-1 text-right">' +
               '<input type="number" inputmode="numeric" step="100000" data-month-key="' + escapeHtml(row.key) + '" value="' + row.saving + '" ' +
-              'class="month-saving-input w-24 sm:w-28 text-right text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
+              'class="month-saving-input w-24 sm:w-28 text-right text-xs sm:text-sm font-medium tabular-nums bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />' +
             '</td>' +
-            '<td id="monthExpense-' + escapeHtml(row.key) + '" class="py-2.5 px-1 text-right text-slate-700 whitespace-nowrap">' +
+            '<td id="monthExpense-' + escapeHtml(row.key) + '" class="py-2.5 px-1 text-right tabular-nums text-slate-700 whitespace-nowrap">' +
               (row.expense > 0 ? '-' + formatShortMan(row.expense) : '0') +
             '</td>' +
-            '<td id="monthBalance-' + escapeHtml(row.key) + '" class="py-2.5 pl-2 text-right whitespace-nowrap ' + balanceCls + '">' +
+            '<td id="monthBalance-' + escapeHtml(row.key) + '" class="py-2.5 pl-2 text-right tabular-nums whitespace-nowrap ' + balanceCls + '">' +
               formatShortMan(row.endBalance) + '원' +
             '</td>' +
           '</tr>'
@@ -1006,7 +1029,7 @@
           '<tr class="bg-amber-50/60">' +
             '<td class="py-2 pr-2 text-[11px] font-semibold text-amber-800 whitespace-nowrap">26.11 이전</td>' +
             '<td class="py-2 px-1 text-right text-[11px] text-amber-700">-</td>' +
-            '<td class="py-2 px-1 text-right text-[11px] font-semibold text-amber-800 whitespace-nowrap">' +
+            '<td class="py-2 px-1 text-right text-[11px] font-semibold tabular-nums text-amber-800 whitespace-nowrap">' +
               (state.settings.includePastUnpaid ? '-' + formatShortMan(calc.pastUnpaid) : '제외') +
             '</td>' +
             '<td class="py-2 pl-2 text-right text-[11px] text-amber-700 whitespace-nowrap">' +
@@ -1028,7 +1051,7 @@
         }
         if (balEl) {
           balEl.textContent = formatShortMan(row.endBalance) + '원';
-          balEl.className = 'py-2.5 pl-2 text-right whitespace-nowrap ' + (row.endBalance >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold');
+          balEl.className = 'py-2.5 pl-2 text-right tabular-nums whitespace-nowrap ' + (row.endBalance >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold');
         }
       });
     }
@@ -1038,10 +1061,7 @@
      */
     function renderChart(calc) {
       const canvas = document.getElementById('cashflowChart');
-      if (!canvas) return;
-      if (typeof Chart === 'undefined') {
-        return;
-      }
+      if (!canvas || typeof Chart === 'undefined') return;
 
       const labels = calc.timeline.map(function (r) { return r.label; });
       const expenses = calc.timeline.map(function (r) { return r.expense; });
@@ -1157,7 +1177,6 @@
           });
         }
       } catch (err) {
-        // 캔버스 초기화 오류 시 기존 인스턴스 정리
         cashflowChart = null;
       }
     }
@@ -1243,9 +1262,9 @@
                 noteLine +
               '</td>' +
               '<td class="py-3 px-4 text-center whitespace-nowrap font-medium text-slate-600">' + dateStr + '</td>' +
-              '<td class="py-3 px-4 text-right whitespace-nowrap font-medium text-slate-900">' + formatKRW(item.total) + '</td>' +
-              '<td class="py-3 px-4 text-right whitespace-nowrap text-emerald-700 font-medium">' + formatKRW(item.paid) + '</td>' +
-              '<td class="py-3 px-4 text-right whitespace-nowrap font-bold ' + (rem > 0 ? 'text-rose-600' : 'text-slate-400') + '">' + formatKRW(rem) + '</td>' +
+              '<td class="py-3 px-4 text-right whitespace-nowrap font-medium tabular-nums text-slate-900">' + formatKRW(item.total) + '</td>' +
+              '<td class="py-3 px-4 text-right whitespace-nowrap tabular-nums text-emerald-700 font-medium">' + formatKRW(item.paid) + '</td>' +
+              '<td class="py-3 px-4 text-right whitespace-nowrap font-bold tabular-nums ' + (rem > 0 ? 'text-rose-600' : 'text-slate-400') + '">' + formatKRW(rem) + '</td>' +
               '<td class="py-3 px-4 text-center whitespace-nowrap">' + statusHtml + '</td>' +
               '<td class="py-3 px-4 text-right whitespace-nowrap">' +
                 '<div class="inline-flex items-center gap-1">' +
@@ -1277,15 +1296,15 @@
               '<div class="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-2.5 text-center">' +
                 '<div>' +
                   '<div class="text-[10px] text-slate-500">총 소요액</div>' +
-                  '<div class="text-xs font-bold text-slate-800 mt-0.5">' + formatShortMan(item.total) + '</div>' +
+                  '<div class="text-xs font-bold tabular-nums text-slate-800 mt-0.5">' + formatShortMan(item.total) + '</div>' +
                 '</div>' +
                 '<div class="border-x border-slate-200">' +
                   '<div class="text-[10px] text-slate-500">기결제</div>' +
-                  '<div class="text-xs font-bold text-emerald-700 mt-0.5">' + formatShortMan(item.paid) + '</div>' +
+                  '<div class="text-xs font-bold tabular-nums text-emerald-700 mt-0.5">' + formatShortMan(item.paid) + '</div>' +
                 '</div>' +
                 '<div>' +
                   '<div class="text-[10px] text-slate-500">잔금</div>' +
-                  '<div class="text-xs font-bold mt-0.5 ' + (rem > 0 ? 'text-rose-600' : 'text-slate-400') + '">' + formatShortMan(rem) + '</div>' +
+                  '<div class="text-xs font-bold tabular-nums mt-0.5 ' + (rem > 0 ? 'text-rose-600' : 'text-slate-400') + '">' + formatShortMan(rem) + '</div>' +
                 '</div>' +
               '</div>' +
               '<div class="grid ' + (!isPaid ? 'grid-cols-3' : 'grid-cols-2') + ' gap-2">' +
@@ -1349,6 +1368,57 @@
     // ---------------------------------------------------------
     // 6. GAS (Google Apps Script) 연동 로직
     // ---------------------------------------------------------
+    function showGasDiag(type, title, detail) {
+      const box = document.getElementById('gasDiagBox');
+      if (!box) return;
+      if (!title) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const styles = {
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+        error: 'bg-rose-50 border-rose-200 text-rose-800',
+        warning: 'bg-amber-50 border-amber-200 text-amber-800',
+        info: 'bg-indigo-50 border-indigo-200 text-indigo-800'
+      };
+      box.className = 'rounded-xl p-3 text-xs leading-relaxed border ' + (styles[type] || styles.info);
+      box.innerHTML = '<div class="font-bold">' + escapeHtml(title) + '</div>' +
+        (detail ? '<div class="mt-1 whitespace-pre-line opacity-90">' + escapeHtml(detail) + '</div>' : '');
+    }
+
+    async function parseGasResponse(res) {
+      const text = await res.text();
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          throw new Error('권한 거부 (HTTP ' + res.status + '): 웹 앱 배포 시 액세스 권한을 "모든 사용자"로 설정해 주세요.');
+        }
+        throw new Error('HTTP ' + res.status + ' 오류: 배포 URL(/exec)을 다시 확인해 주세요.');
+      }
+      const trimmed = text.trim();
+      if (trimmed.indexOf('<') === 0 || trimmed.indexOf('accounts.google.com') !== -1) {
+        throw new Error('Google 로그인/오류 HTML이 반환되었습니다. 배포 권한을 "실행 사용자: 나 / 액세스 권한: 모든 사용자"로 설정하고 새 버전으로 배포해 주세요.');
+      }
+      let data;
+      try {
+        data = JSON.parse(trimmed);
+      } catch (e) {
+        throw new Error('JSON 응답 파싱 실패: Code.gs가 최신 버전인지 확인해 주세요.');
+      }
+      if (!data || !data.ok) {
+        throw new Error((data && data.error) || 'GAS 스크립트 내부 오류가 발생했습니다.');
+      }
+      return data;
+    }
+
+    function formatGasFetchError(err) {
+      const msg = String((err && err.message) || err || '알 수 없는 오류');
+      if (msg.indexOf('Failed to fetch') !== -1 || msg.indexOf('NetworkError') !== -1 || msg.indexOf('Load failed') !== -1) {
+        return '네트워크 / CORS 차단 (Failed to fetch)\n• 웹 앱 액세스 권한이 "모든 사용자"가 아니거나, 현재 미리보기(iframe) 환경에서 외부 Google 요청이 차단되었을 수 있습니다.\n• HTML 파일을 저장해 Chrome/Safari에서 직접 열거나, 배포 관리 > 새 버전 배포 상태를 확인해 주세요.';
+      }
+      return msg;
+    }
+
     function scheduleAutoSync() {
       saveLocalState();
       if (!state.gasConnected || !state.gasUrl) return;
@@ -1361,8 +1431,14 @@
     async function loadFromGas(url, silent) {
       const cleanUrl = String(url || '').trim();
       if (!cleanUrl || cleanUrl.indexOf('https://') !== 0) {
-        if (!silent) showToast('올바른 GAS 웹 앱 URL(https://...)을 입력해 주세요.', 'warning');
+        if (!silent) {
+          showGasDiag('warning', 'URL 형식 확인 필요', 'https://script.google.com/macros/s/.../exec 형식의 주소를 입력해 주세요.');
+          showToast('올바른 GAS 웹 앱 URL(https://...)을 입력해 주세요.', 'warning');
+        }
         return false;
+      }
+      if (cleanUrl.endsWith('/dev')) {
+        showGasDiag('warning', '테스트 URL(/dev)이 입력되었습니다', '실제 배포 주소인 /exec 로 끝나는 URL을 사용해 주세요.');
       }
 
       renderStatusBadges('syncing', '불러오는 중...');
@@ -1372,13 +1448,7 @@
           method: 'GET',
           redirect: 'follow'
         });
-        if (!res.ok) {
-          throw new Error('HTTP ' + res.status);
-        }
-        const data = await res.json();
-        if (!data || !data.ok) {
-          throw new Error((data && data.error) || '응답 형식 오류');
-        }
+        const data = await parseGasResponse(res);
 
         state.gasUrl = cleanUrl;
         state.gasConnected = true;
@@ -1400,19 +1470,21 @@
         renderAll(false);
         renderStatusBadges('connected', 'GAS 연결됨');
 
-        if (!silent) {
-          if (Array.isArray(data.items) && data.items.length === 0) {
-            showToast('시트가 비어 있습니다. [현재 데이터 시트에 저장]을 눌러 초기 데이터를 반영해 주세요.', 'info');
-          } else {
-            showToast('Google Sheets 데이터를 불러왔습니다.', 'success');
-          }
+        if (Array.isArray(data.items) && data.items.length === 0) {
+          showGasDiag('info', 'GAS 연결 성공 (시트가 비어 있음)', '[현재 데이터 시트에 저장] 버튼을 눌러 초기 16개 항목을 시트에 기록해 주세요.');
+          if (!silent) showToast('시트가 비어 있습니다. [현재 데이터 시트에 저장]을 눌러 초기 데이터를 반영해 주세요.', 'info');
+        } else {
+          showGasDiag('success', 'Google Sheets 불러오기 완료', '총 ' + state.items.length + '개 항목과 설정이 동기화되었습니다.');
+          if (!silent) showToast('Google Sheets 데이터를 불러왔습니다.', 'success');
         }
         return true;
       } catch (err) {
+        const detail = formatGasFetchError(err);
         state.gasConnected = false;
         renderStatusBadges('error', '연결 실패');
+        showGasDiag('error', 'GAS 데이터 불러오기 실패', detail);
         if (!silent) {
-          showToast('GAS 연결 실패: ' + err.message, 'error');
+          showToast('GAS 연결 실패 (연동 창에서 상세 원인 확인)', 'error');
         }
         return false;
       }
@@ -1422,7 +1494,10 @@
       const urlInput = document.getElementById('gasUrlInput');
       const targetUrl = String((urlInput && urlInput.value.trim()) || state.gasUrl || '').trim();
       if (!targetUrl || targetUrl.indexOf('https://') !== 0) {
-        if (!silent) showToast('올바른 GAS 웹 앱 URL을 먼저 입력해 주세요.', 'warning');
+        if (!silent) {
+          showGasDiag('warning', 'URL 미입력', '올바른 GAS 웹 앱 URL(/exec)을 먼저 입력해 주세요.');
+          showToast('올바른 GAS 웹 앱 URL을 먼저 입력해 주세요.', 'warning');
+        }
         return false;
       }
 
@@ -1438,26 +1513,23 @@
             settings: state.settings
           })
         });
-        if (!res.ok) {
-          throw new Error('HTTP ' + res.status);
-        }
-        const data = await res.json();
-        if (!data || !data.ok) {
-          throw new Error((data && data.error) || '저장 실패');
-        }
+        await parseGasResponse(res);
 
         state.gasUrl = targetUrl;
         state.gasConnected = true;
         saveGasUrlToStorage(targetUrl);
         renderStatusBadges('connected', 'GAS 저장 완료');
+        showGasDiag('success', 'Google Sheets 저장 완료', '저장 시각: ' + new Date().toLocaleTimeString('ko-KR'));
         if (!silent) {
           showToast('현재 데이터를 Google Sheets에 저장했습니다.', 'success');
         }
         return true;
       } catch (err) {
+        const detail = formatGasFetchError(err);
         renderStatusBadges('error', '저장 실패');
+        showGasDiag('error', 'Google Sheets 저장 실패', detail);
         if (!silent) {
-          showToast('시트 저장 실패: ' + err.message, 'error');
+          showToast('시트 저장 실패 (연동 창에서 상세 원인 확인)', 'error');
         }
         return false;
       }
@@ -1469,7 +1541,7 @@
     function openItemModal(editItem) {
       const modal = document.getElementById('itemModal');
       const titleEl = document.getElementById('itemModalTitle');
-      if (!modal) return;
+      if (!modal || !titleEl) return;
 
       if (editItem) {
         titleEl.textContent = '지출 항목 수정';
@@ -1752,6 +1824,7 @@
         state.gasUrl = '';
         saveGasUrlToStorage('');
         document.getElementById('gasUrlInput').value = '';
+        showGasDiag(null, '', '');
         renderStatusBadges('local', '로컬 모드');
         showToast('GAS 연결을 해제하고 로컬 모드로 전환했습니다.', 'info');
       });
@@ -1761,9 +1834,14 @@
     }
 
     function initApp() {
+      if (appInitialized) return;
+      appInitialized = true;
       try {
         const previewEl = document.getElementById('gasCodePreview');
         if (previewEl) previewEl.textContent = GAS_CODE_TEMPLATE;
+
+        const gasUrlInput = document.getElementById('gasUrlInput');
+        if (gasUrlInput) gasUrlInput.value = state.gasUrl || '';
 
         loadLocalState();
         syncControlInputsFromState();
@@ -1780,7 +1858,19 @@
       }
     }
 
-    window.addEventListener('load', initApp);
+    // 프리뷰 환경에서 외부 CDN 지연/완료 여부와 무관하게 즉시 초기화
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+
+    // Chart.js가 DOM 이후 늦게 로드된 경우 차트만 보강 렌더링
+    window.addEventListener('load', function () {
+      if (!cashflowChart) {
+        renderChart(calculateCashflow());
+      }
+    });
   </script>
 </body>
 </html>
